@@ -4,6 +4,7 @@
 
 # \link[base]{summary} on \linkS4class{recipe} also dispatches here
 #' @importFrom equiv4 equiv equivs
+#' @importFrom sousChef.nutrition sousChef_rename
 #' @method summary ingredient
 #' @export
 summary.ingredient <- \(object, ...) {
@@ -158,7 +159,7 @@ summary.ingredient <- \(object, ...) {
     equiv(caption = 'Cream Cheese', current = _)
   
   out <- ret |>
-    lapply(FUN = .repl_names) |>
+    lapply(FUN = sousChef_rename) |>
     do.call(what = 'equivs', args = _)
   
   class(out) <- c(

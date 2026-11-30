@@ -27,4 +27,5 @@ importFrom(equiv4,
   sum_by_name
 )
 importFrom(generics,prune)
+importFrom(sousChef.nutrition,sousChef_rename)
 importFrom(stats,setNames)
