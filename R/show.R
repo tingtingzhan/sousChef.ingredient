@@ -7,7 +7,7 @@ setMethod(f = show, signature = 'ingredient', definition = \(object) print.ingre
 
 
 
-
+#' @importFrom sousChef.utils waterEvap
 #' @export
 print.ingredient <- \(x, ...) {
   

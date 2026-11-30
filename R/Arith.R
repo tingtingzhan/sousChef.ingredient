@@ -149,6 +149,7 @@ setMethod(f = '-', signature = c(e1 = 'ingredient', e2 = 'nutrition'), definitio
 #' @rdname Arith
 #' @importFrom generics prune
 #' @importFrom equiv4 sum_by_name
+#' @importFrom sousChef.utils zero.omit
 #' @aliases +,ingredient,list-method
 #' @export
 setMethod(f = '+', signature = c(e1 = 'ingredient', e2 = 'list'), definition = \(e1, e2) {

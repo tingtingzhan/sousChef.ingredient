@@ -5,6 +5,7 @@
 # \link[base]{summary} on \linkS4class{recipe} also dispatches here
 #' @importFrom equiv4 equiv equivs
 #' @importFrom sousChef.nutrition sousChef_rename
+#' @importFrom sousChef.utils zero.omit waterEvap key
 #' @method summary ingredient
 #' @export
 summary.ingredient <- \(object, ...) {

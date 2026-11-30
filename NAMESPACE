@@ -18,8 +18,6 @@ exportMethods("[")
 exportMethods(show)
 import(cli)
 import(methods)
-import(sousChef.nutrition)
-import(sousChef.utils)
 importFrom(consec,cmod)
 importFrom(equiv4,
   equiv,
@@ -27,5 +25,13 @@ importFrom(equiv4,
   sum_by_name
 )
 importFrom(generics,prune)
-importFrom(sousChef.nutrition,sousChef_rename)
+importFrom(sousChef.nutrition,
+  nutritionlist,
+  sousChef_rename
+)
+importFrom(sousChef.utils,
+  key,
+  waterEvap,
+  zero.omit
+)
 importFrom(stats,setNames)

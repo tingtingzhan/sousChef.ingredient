@@ -1,5 +1,6 @@
 
 #' @importFrom stats setNames
+#' @importFrom sousChef.nutrition nutritionlist
 setAs(from = 'ingredient', to = 'nutrition', def = \(from) {
   
   grams <- from |> 
@@ -17,11 +18,11 @@ setAs(from = 'ingredient', to = 'nutrition', def = \(from) {
   
   info <- z |>
     do.call(what = 'nutritionlist', args = _) |>
-    as.matrix(
+    as.matrix( # sousChef.nutrition:::as.matrix.nutritionlist
       incl_usd = TRUE, 
       incl_calorie = TRUE, 
       rel = TRUE
-    ) # sousChef.nutrition:::as.matrix.nutritionlist
+    )
   
   z <- crossprod(grams, info)[1, , drop = TRUE]
   
