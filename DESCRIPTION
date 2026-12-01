@@ -2,7 +2,7 @@ Package: sousChef.ingredient
 Type: Package
 Title: sousChef.ingredient
 Version: 0.1.0
-Date: 2026-11-28
+Date: 2026-12-01
 Description: The S4 object 'ingredient' for package 'sousChef'. 
 Authors@R: c(person(given = "Tingting", family = "Zhan", role = c("aut", "cre"), email = "tingtingzhan@gmail.com"))
 Language: en-US
@@ -15,7 +15,7 @@ Remotes:
   tingtingzhan/equiv4,
   tingtingzhan/sousChef.utils,
   tingtingzhan/sousChef.nutrition
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/roxygen2/markdown: TRUE
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
