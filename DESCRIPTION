@@ -2,14 +2,14 @@ Package: sousChef.ingredient
 Type: Package
 Title: sousChef.ingredient
 Version: 0.1.0
-Date: 2026-12-01
+Date: 2026-12-02
 Description: The S4 object 'ingredient' for package 'sousChef'. 
 Authors@R: c(person(given = "Tingting", family = "Zhan", role = c("aut", "cre"), email = "tingtingzhan@gmail.com"))
 Language: en-US
 Encoding: UTF-8
 License: GPL-2
 Depends: R (>= 4.6)
-Imports: methods, cli (== 3.6.6), generics (== 0.1.4), consec, equiv4, sousChef.utils, sousChef.nutrition
+Imports: methods, cli, generics, consec, equiv4, sousChef.utils, sousChef.nutrition
 Remotes:
   tingtingzhan/consec,
   tingtingzhan/equiv4,
