@@ -218,11 +218,13 @@ prt_vol <- \(x) {
 }
 
 
+#' @importFrom consec cmod
 fmt_vol_H2O <- \(x) {
   nx <- length(x)
   if (!nx) return(character())
   (x / 4.92892) |> # ml -> tsp
     cmod(e1 = _, e2 = consec:::teaspoon, n = 3L, tol = 1e-6) |>
+    format() |>
     col_br_blue() |> 
     style_bold()
 }
@@ -241,10 +243,12 @@ gram2vol <- \(x, nm = names(x)) {
   
   z <- character(length = nx)
   z[id] <- x1[id] |>
-    cmod(e1 = _, e2 = consec:::teaspoon2, n = 3L, tol = 1e-6)
+    cmod(e1 = _, e2 = consec:::teaspoon2, n = 3L, tol = 1e-6) |>
+    format()
   z[!id] <- x1[!id] |>
-    cmod(e1 = _, e2 = consec:::teaspoon, n = 3L, tol = 1e-6) 
-  
+    cmod(e1 = _, e2 = consec:::teaspoon, n = 3L, tol = 1e-6) |>
+    format()
+
   z |>
     col_br_blue() |> 
     style_bold()
