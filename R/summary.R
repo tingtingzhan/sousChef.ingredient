@@ -98,40 +98,40 @@ summary.ingredient <- \(object, ...) {
   ret$perRaw <- if (waterEvap(x)) {
     (x_overview / x_rawtotal) |>
       paste_names('2raw', sep = '') |>
-      equiv(caption = 'Raw Ingredients', current = _, target = target) |>
+      equiv(caption = 'Raw Ingredients', target = target) |>
       gsub_names(pattern = '2raw$', replacement = '')
   }
   
   ret$perServing <- (z / x_nutri@servingGram) |>
-    equiv(caption = 'Serving', current = _, target = target)
+    equiv(caption = 'Serving', target = target)
   
   ret$perCornmeal <- (z / sum(x['_cornmeal$'])) |>
     paste_names('2cornmeal', sep = '') |>
-    equiv(caption = 'Cornmeal\U1f33d', current = , target = target) |>
+    equiv(caption = 'Cornmeal\U1f33d', target = target) |>
     gsub_names(pattern = '2cornmeal$', replacement = '')
   
   if (sum(mixWheatFlr > 0) > 1L) {
     
     ret$perMixFlr <- (z / sum(mixWheatFlr)) |>
       paste_names('2wheatFlrMix', sep = '') |>
-      equiv(caption = 'Mixed Wheat Flour', current = _, target = target) |>
+      equiv(caption = 'Mixed Wheat Flour', target = target) |>
       gsub_names(pattern = '2wheatFlrMix$', replacement = '')
     
   } else {
     
     ret$perAllPurposeFlr <- (z / sum(x['_allPurposeFlr$'])) |>
       paste_names('2flour', sep = '') |>
-      equiv(caption = 'All-Purpose\U1f370\U1f35e Flour', current = _, target = target) |>
+      equiv(caption = 'All-Purpose\U1f370\U1f35e Flour', target = target) |>
       gsub_names(pattern = '2flour$', replacement = '')
     
     ret$perPastryFlr <- (z / sum(x['_pastryFlr$'])) |> 
       paste_names('2pastryFlr', sep = '') |>
-      equiv(caption = 'Pastry\U1f370 Flour', current = _, target = target) |>
+      equiv(caption = 'Pastry\U1f370 Flour', target = target) |>
       gsub_names(pattern = '2pastryFlr$', replacement = '')
     
     ret$perBreadFlr <- (z / sum(x['_breadFlr$'])) |>
       paste_names('2breadFlr', sep = '') |>
-      equiv(caption = 'Bread\U1f35e Flour', current = _, target = target) |>
+      equiv(caption = 'Bread\U1f35e Flour', target = target) |>
       gsub_names(pattern = '2breadFlr$', replacement = '')
     
   }
@@ -139,25 +139,25 @@ summary.ingredient <- \(object, ...) {
   ret$perGlutenFreeFlr <- if (('_breadFlr$' %notin% x) && ('_pastryFlr$' %notin% x) && ('_allPurposeFlr$' %notin% x)) {
     (z / sum(x['_gluten0Flr$'])) |>
       paste_names('2gluten0Flr', sep = '') |>
-      equiv(caption = 'Gluten-Free Flour', current = _, target = target) |>
+      equiv(caption = 'Gluten-Free Flour', target = target) |>
       gsub_names(pattern = '2gluten0Flr$', replacement = '')
   }
   
   ret$perRiceFlr <- (z / sum(x['_riceFlr$|_glutRiceFlr$'])) |>
     paste_names('2riceFlr', sep = '') |>
-    equiv(caption = 'Glutinous+Rice\U1f33e Flour', current = _, target = target) |> 
+    equiv(caption = 'Glutinous+Rice\U1f33e Flour', target = target) |> 
     gsub_names(pattern = '2riceFlr$', replacement = '')
   
   ret$perCocoa <- (z / x['_cocoa$']) |> 
     paste_names('2cocoa', sep = '') |>
-    equiv(caption = 'Alkalized Cocoa', current = _, target = target) |>
+    equiv(caption = 'Alkalized Cocoa', target = target) |>
     gsub_names(pattern = '2cocoa$', replacement = '')
   
   ret$perTea <- (z / sum(x['_tea$'])) |>
-    equiv(caption = 'Tea\U1f343', current = _)
+    equiv(caption = 'Tea\U1f343')
   
   ret$perCreamCheese <- (z / sum(x['_creamCheese$'])) |>
-    equiv(caption = 'Cream Cheese', current = _)
+    equiv(caption = 'Cream Cheese')
   
   out <- ret |>
     lapply(FUN = sousChef_rename) |>
